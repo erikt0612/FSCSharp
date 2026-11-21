@@ -16,14 +16,16 @@ public class DinosaurGame : Game<DinosaurGame>
         Ground = new Ground();
         Ground.Priority = 50;
         GameObjects.Add(Ground);
+        
+        GameObjects.Add(Ground.GroundHitbox);
 
         Player = new Player();
         Player.Priority = 100;
         GameObjects.Add(Player);
+        
+        GameObjects.Add(Player.PlayerHitbox);
 
-        PlayerHit = Player.TempPlayerHitbox;
-        Player.TempPlayerHitbox.Priority = 90;
-        GameObjects.Add(Player.TempPlayerHitbox);
+
 
         GameObjects.Add(new CactusGenerator());
     }
@@ -32,8 +34,6 @@ public class DinosaurGame : Game<DinosaurGame>
     #region Properties
     public Player Player { get; }
     public Ground Ground { get; }
-
-    public Hitbox PlayerHit { get; }
     #endregion
 }
 

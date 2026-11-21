@@ -9,11 +9,11 @@ public class Player : VisibleGameObject
     #region Constructor
     public Player()
     {
-        PlayerHitbox = new Hitbox(new Vector2(-10, -10), new Vector2(10, 10));
+        PlayerHitbox = new Hitbox(new Vector2(-20, -50), new Vector2(20, 50),Location);
         var texture = Raylib.LoadTexture("Resources/yoshi.png");
         Body = new Sprite(texture, 0.5f);
 
-        GroundZeroY = DinosaurGame.Current.Ground.GroundY - Body.Size.Y / 2;
+        GroundZeroY = DinosaurGame.Current.Ground.GroundY - (PlayerHitbox.BottomCorner.Y);
         Location = new Vector2(DinosaurGame.Current.WindowWidth * 0.10f, GroundZeroY);
     }
     #endregion
@@ -21,15 +21,20 @@ public class Player : VisibleGameObject
     #region Overrides
     public override void Update(float delta)
     {
-        TempPlayerHitbox.Pos = Location + PlayerHitbox.Pos;
-        TempPlayerHitbox.BottomCorner = Location + PlayerHitbox.BottomCorner;
+        
 
-        if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space) && (int)Location.Y == (int)GroundZeroY)
+        if (Game.KeyboardManager.IsKeyPressed(KeyboardKey.Space) && (int)Location.Y >= (int)GroundZeroY)
         {
             VerticalV = -500;
         }
+       
         Location = Location.Move(Go.Down, VerticalV * delta);
-        if (Location.Y > GroundZeroY) Location = Location with { Y = GroundZeroY };
+
+        if (PlayerHitbox.IsColliding(DinosaurGame.Current.Ground.GroundHitbox))
+        {
+            Location = Location with { Y = GroundZeroY };
+        }
+         
         VerticalV += 600 * delta;
     }
     public override void Draw(float delta)
@@ -44,7 +49,6 @@ public class Player : VisibleGameObject
     public Vector2 Location { get; set; }
     public Sprite Body { get; set; }
 
-    public Hitbox PlayerHitbox { get; set; } 
-    public Hitbox TempPlayerHitbox { get; set; } = new Hitbox(new Vector2(0,0), new Vector2(0, 0));
+    public Hitbox PlayerHitbox { get; set; } = new Hitbox( Vector2.Zero, Vector2.Zero, Vector2.Zero);
     #endregion
 }

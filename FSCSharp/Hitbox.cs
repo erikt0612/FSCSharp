@@ -9,8 +9,9 @@ namespace FSCSharp
     public class Hitbox : VisibleGameObject
     {
         #region Constructors
-        public Hitbox(Vector2 pos, Vector2 bottomCorner) : base()
+        public Hitbox(Vector2 pos, Vector2 bottomCorner,Vector2 location) : base()
         {
+            Location=location;
             Pos = pos;
             BottomCorner = bottomCorner;
         }
@@ -21,13 +22,23 @@ namespace FSCSharp
         #region Methods
         public override void Update(float delta)
         {
-            
+            TempPos = Pos + Location;
+            TempBottomCorner = BottomCorner + Location;
         }
         public bool IsColliding(Hitbox other)
         {
-            if((other.BottomCorner.X > this.Pos.X) && !(this.BottomCorner.X < other.Pos.X))
+            int thisBottomLine = (int)(this.TempBottomCorner.Y);
+            int thisTopLine = (int)(this.TempPos.Y);
+            int thisLeftLine = (int)(this.TempPos.X);
+            int thisRightLine = (int)(this.TempBottomCorner.X);
+            int otherBottomLine = (int)(other.TempBottomCorner.Y);
+            int otherTopLine = (int)(other.TempPos.Y);
+            int otherLeftLine = (int)(other.TempPos.X);
+            int otherRightLine = (int)(other.TempBottomCorner.X);
+
+            if (thisBottomLine > otherTopLine && thisBottomLine < otherBottomLine)
             {
-                if ((other.BottomCorner.Y > this.Pos.Y) && !(this.BottomCorner.Y < other.Pos.Y))
+                if (thisLeftLine > otherLeftLine && thisLeftLine < otherRightLine)
                 {
                     return true;
                 }
@@ -37,16 +48,22 @@ namespace FSCSharp
 
         public override void Draw(float delta)
         {
-            Raylib.BeginDrawing();
-            Raylib.DrawRectangle((int)(Pos.X), (int)(Pos.Y), (int)(BottomCorner.X - Pos.X),(int)(BottomCorner.Y - Pos.Y), Color.Black);
-            Raylib.EndDrawing();
+            Raylib.DrawRectangle((int)(TempPos.X), (int)(TempPos.Y), (int)(TempBottomCorner.X - TempPos.X), (int)(TempBottomCorner.Y - TempPos.Y), Color.Black);
         }
+
+
         #endregion
 
         #region Properties
         public Vector2 Pos { get; set; }
 
         public Vector2 BottomCorner { get; set; }
+
+        public Vector2 TempPos { get; set; }=Vector2.Zero;
+
+        public Vector2 TempBottomCorner { get; set; }= Vector2.Zero;
+
+        public Vector2 Location {  get; set; }
         #endregion
     }
 }
