@@ -9,7 +9,7 @@ public class Player : VisibleGameObject
     #region Constructor
     public Player()
     {
-        PlayerHitbox = new Hitbox(new Vector2(-20, -50), new Vector2(20, 50),Location);
+        PlayerHitbox = new Hitbox(new Vector2(-20, -50), new Vector2(20, 50));
         var texture = Raylib.LoadTexture("Resources/yoshi.png");
         Body = new Sprite(texture, 0.5f);
 
@@ -30,12 +30,14 @@ public class Player : VisibleGameObject
        
         Location = Location.Move(Go.Down, VerticalV * delta);
 
-        if (PlayerHitbox.IsColliding(DinosaurGame.Current.Ground.GroundHitbox))
+        if (PlayerHitbox.IsColliding(DinosaurGame.Current.Ground.GroundHitbox,Location,Vector2.Zero))
         {
             Location = Location with { Y = GroundZeroY };
         }
          
         VerticalV += 600 * delta;
+
+        
     }
     public override void Draw(float delta)
     {
@@ -49,6 +51,6 @@ public class Player : VisibleGameObject
     public Vector2 Location { get; set; }
     public Sprite Body { get; set; }
 
-    public Hitbox PlayerHitbox { get; set; } = new Hitbox( Vector2.Zero, Vector2.Zero, Vector2.Zero);
+    public Hitbox PlayerHitbox { get; set; } 
     #endregion
 }

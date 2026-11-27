@@ -17,15 +17,9 @@ public class DinosaurGame : Game<DinosaurGame>
         Ground.Priority = 50;
         GameObjects.Add(Ground);
         
-        GameObjects.Add(Ground.GroundHitbox);
-
         Player = new Player();
         Player.Priority = 100;
         GameObjects.Add(Player);
-        
-        GameObjects.Add(Player.PlayerHitbox);
-
-
 
         GameObjects.Add(new CactusGenerator());
     }

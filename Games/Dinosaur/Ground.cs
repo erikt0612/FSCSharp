@@ -10,7 +10,7 @@ public class Ground : VisibleGameObject
     public Ground()
     {
         GroundY = (int)MathF.Round(DinosaurGame.Current.WindowHeight * 0.80f);
-        GroundHitbox = new Hitbox(new Vector2(0, GroundY), new Vector2(DinosaurGame.Current.WindowWidth, GroundY),Vector2.Zero);
+        GroundHitbox = new Hitbox(new Vector2(0, GroundY), new Vector2(DinosaurGame.Current.WindowWidth, GroundY));
     }
     #endregion
     
@@ -18,6 +18,7 @@ public class Ground : VisibleGameObject
     public override void Update(float delta)
     {
         //do nothing
+       
     }
     public override void Draw(float delta)
     {

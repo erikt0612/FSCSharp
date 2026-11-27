@@ -9,7 +9,7 @@ public class Cactus : VisibleGameObject
     #region Constructors
     public Cactus()
     {
-        CactusHitbox = new Hitbox(new Vector2(-20, -50), new Vector2(20, 50),Location);
+        CactusHitbox = new Hitbox(new Vector2(-20, -50), new Vector2(20, 50));
         var texture = Raylib.LoadTexture("Resources/cactus.png");
         Body = new Sprite(texture, 0.5f);
 
@@ -21,15 +21,16 @@ public class Cactus : VisibleGameObject
     public override void Update(float delta)
     {
         
-
         var player = DinosaurGame.Current.Player;
-        if (CactusHitbox.IsColliding(player.PlayerHitbox))
+        if (CactusHitbox.IsColliding(player.PlayerHitbox,Location,DinosaurGame.Current.Player.Location))
         {
             throw new GameOverException("You touched a cactus! You suck!");
         }
 
         Location = Location.Move(Go.Left, (int)(delta * 200));
         if (Location.X < -Body.Size.X/2) ToDelete = true;
+
+        
     }
     public override void Draw(float delta)
     {
@@ -38,9 +39,10 @@ public class Cactus : VisibleGameObject
     #endregion
 
     #region Properties
+    
     public Vector2 Location { get; set; }
     public Sprite Body { get; set; }
-    public Hitbox CactusHitbox  { get; set; } = new Hitbox(Vector2.Zero, Vector2.Zero, Vector2.Zero);
+    public Hitbox CactusHitbox  { get; set; } 
 
     #endregion
 }

@@ -1,17 +1,21 @@
 ﻿using Raylib_cs;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Numerics;
 using System.Text;
 
 namespace FSCSharp
 {
-    public class Hitbox : VisibleGameObject
+    public class Hitbox
     {
-        #region Constructors
-        public Hitbox(Vector2 pos, Vector2 bottomCorner,Vector2 location) : base()
+
+       
+    
+    #region Constructors
+        public Hitbox(Vector2 pos, Vector2 bottomCorner) 
         {
-            Location=location;
+            
             Pos = pos;
             BottomCorner = bottomCorner;
         }
@@ -20,36 +24,41 @@ namespace FSCSharp
         #endregion
 
         #region Methods
-        public override void Update(float delta)
+      
+        public bool IsColliding(Hitbox other, Vector2 thisLocation, Vector2 otherLocation)
         {
-            TempPos = Pos + Location;
-            TempBottomCorner = BottomCorner + Location;
-        }
-        public bool IsColliding(Hitbox other)
-        {
-            int thisBottomLine = (int)(this.TempBottomCorner.Y);
-            int thisTopLine = (int)(this.TempPos.Y);
-            int thisLeftLine = (int)(this.TempPos.X);
-            int thisRightLine = (int)(this.TempBottomCorner.X);
-            int otherBottomLine = (int)(other.TempBottomCorner.Y);
-            int otherTopLine = (int)(other.TempPos.Y);
-            int otherLeftLine = (int)(other.TempPos.X);
-            int otherRightLine = (int)(other.TempBottomCorner.X);
+            this.TempPos = this.Pos + thisLocation;
+            this.TempBottomCorner = this.BottomCorner + thisLocation;
 
-            if (thisBottomLine > otherTopLine && thisBottomLine < otherBottomLine)
-            {
-                if (thisLeftLine > otherLeftLine && thisLeftLine < otherRightLine)
-                {
-                    return true;
-                }
-            }
-            return false;
+            other.TempPos = other.Pos + otherLocation;
+            other.TempBottomCorner = other.BottomCorner + otherLocation;
+
+            int myY1 = (int)(this.TempBottomCorner.Y);
+            int myY0 = (int)(this.TempPos.Y);
+            int myX0 = (int)(this.TempPos.X);
+            int myX1 = (int)(this.TempBottomCorner.X);
+            int otherY1 = (int)(other.TempBottomCorner.Y);
+            int otherY0 = (int)(other.TempPos.Y);
+            int otherX0 = (int)(other.TempPos.X);
+            int otherX1 = (int)(other.TempBottomCorner.X);
+
+            
+            var xIntersect = false;
+            if (otherX0 <= myX1 && myX1 <= otherX1) xIntersect = true;
+            if (otherX0 <= myX0 && myX0 <= otherX1) xIntersect = true;
+            if (myX1 <= otherX0 && otherX0 <= myX0) xIntersect = true;
+            if (myX1 <= otherX1 && otherX1 <= myX0) xIntersect = true;
+
+            var yIntersect = false;
+            if (otherY0 <= myY0 && myY0 <= otherY1) yIntersect = true;
+            if (otherY0 <= myY1 && myY1 <= otherY1) yIntersect = true;
+            if (myY0 <= otherY0 && otherY0 <= myY1) yIntersect = true;
+            if (myY0 <= otherY1 && otherY1 <= myY1) yIntersect = true;
+
+            return xIntersect && yIntersect;
         }
 
-        public override void Draw(float delta)
-        {
-            Raylib.DrawRectangle((int)(TempPos.X), (int)(TempPos.Y), (int)(TempBottomCorner.X - TempPos.X), (int)(TempBottomCorner.Y - TempPos.Y), Color.Black);
-        }
+       
 
 
         #endregion
@@ -63,7 +72,7 @@ namespace FSCSharp
 
         public Vector2 TempBottomCorner { get; set; }= Vector2.Zero;
 
-        public Vector2 Location {  get; set; }
+        
         #endregion
     }
 }
