@@ -17,13 +17,14 @@ public class Ground : VisibleGameObject
     #region Overrides
     public override void Update(float delta)
     {
-        //do nothing
-       
+        
+
     }
     public override void Draw(float delta)
     {
         Raylib.DrawRectangle(0, GroundY, DinosaurGame.Current.WindowWidth, (int)(DinosaurGame.Current.WindowHeight * 0.2f), Color.DarkGreen);
-        //Raylib.DrawRectangle((int)(GroundHitbox.Pos.X), (int)(GroundHitbox.Pos.Y), (int)( GroundHitbox.BottomCorner.X - GroundHitbox.Pos.X), (int)(GroundHitbox.BottomCorner.X - GroundHitbox.Pos.X),Color.Black);
+        
+       // Raylib.DrawRectangleV(GroundHitbox.Pos, GroundHitbox.BottomCorner - GroundHitbox.Pos, Color.Black);
     }
     #endregion
 

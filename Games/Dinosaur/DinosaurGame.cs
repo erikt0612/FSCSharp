@@ -22,6 +22,7 @@ public class DinosaurGame : Game<DinosaurGame>
         GameObjects.Add(Player);
 
         GameObjects.Add(new CactusGenerator());
+       
     }
     #endregion
 

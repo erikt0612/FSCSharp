@@ -36,12 +36,15 @@ public class Player : VisibleGameObject
         }
          
         VerticalV += 600 * delta;
+        
 
         
     }
     public override void Draw(float delta)
     {
         Body.Draw(Location);
+       // Raylib.DrawRectangleV(Location + PlayerHitbox.Pos, new Vector2(PlayerHitbox.BottomCorner.X-PlayerHitbox.Pos.X , PlayerHitbox.BottomCorner.Y-PlayerHitbox.Pos.Y ), Color.Red);
+        
     }
     #endregion
 
