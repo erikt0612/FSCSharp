@@ -24,7 +24,9 @@ namespace Blasty_bird
             }
             
             var size = new Vector2(40,63);
-            Body = new AnimatedTilesSprite(texture, frames.ToArray(), size, 0.1f, 2f);
+            Body = new AnimatedTilesSprite(texture, frames.ToArray(), size, 0.1f, 20f);
+            Body.StartAnimation(true);
+            Body.FlipHorizontally=true;
         }
         #endregion
 
