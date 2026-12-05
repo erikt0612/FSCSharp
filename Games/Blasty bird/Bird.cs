@@ -1,6 +1,7 @@
 ﻿
 using FSCSharp;
 using Raylib_cs;
+using System.ComponentModel;
 using System.Drawing;
 using System.Numerics;
 
@@ -38,7 +39,12 @@ namespace Blasty_bird
 
         public override void Update(float delta)
         {
-           
+            YVelo += 15;
+            if (Game.KeyboardManager.IsKeyDown(KeyboardKey.Space))
+            {
+                YVelo = -500;
+            }
+            Location = Location.Move(Go.Down,YVelo*delta);
         }
         #endregion
 
@@ -46,6 +52,8 @@ namespace Blasty_bird
         Vector2 Location { get; set; }
 
         AnimatedTilesSprite Body { get; set; }
+
+        float YVelo { get; set; }
         #endregion
     }
 }
